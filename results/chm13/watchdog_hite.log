@@ -1,0 +1,12 @@
+2026-12-07T15:59:55+05:00 watchdog started (pid 1458097) for HiTE on chm13
+2026-12-07T16:55:08+05:00 HANG #1: CPU 0% for 60 min; no file written for 3548 min (hang began ~2026-12-05T05:47:08+05:00); last step: 2026-12-05 00:39:44,424 - /HiTE/main.py[line:531] - INFO: coarse_boundary.py  -g /data/runs/hite/chm13/out/genome.cut1.fa --tmp_output_dir /
+2026-12-07T16:55:18+05:00 stopped container ed5ab4061b37
+2026-12-07T16:55:18+05:00 launched resume (hang #1, attempt 1) in tmux session hite_r1_1
+2026-12-07T20:51:04+05:00 HANG #2: CPU 0% for 60 min; no file written for 116 min (hang began ~2026-12-07T18:55:04+05:00); last step: 2026-12-07 13:47:44,816 - /HiTE/main.py[line:531] - INFO: coarse_boundary.py  -g /data/runs/hite/chm13/out/genome.cut1.fa --tmp_output_dir /
+2026-12-07T20:51:15+05:00 stopped container dfa1ee236fe1
+2026-12-07T20:51:15+05:00 launched resume (hang #2, attempt 1) in tmux session hite_r2_1
+2026-12-09T16:44:02+05:00 watchdog started (pid 3087308) for HiTE on chm13; hangs so far: 2
+2026-12-09T16:44:03+05:00 HANG #3 [no file written for >= 6 h (CPU 99%)]: no file written for 1569 min (hang began ~2026-12-08T14:35:03+05:00); last step: 2026-12-08 09:23:59,673 - /HiTE/main.py[line:531] - INFO: coarse_boundary.py  -g /data/runs/hite/chm13/out/genome.cut0.fa --tmp_output_dir /
+2026-12-09T16:44:13+05:00 stopped container 4416185ca7c7
+2026-12-09T16:44:13+05:00 launched resume (hang #3, attempt 1) in tmux session hite_r3_1
+2026-12-11T10:23:47+05:00 DONE found. HiTE finished; watchdog restarts: 3. Exiting.
