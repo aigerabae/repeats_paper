@@ -1,22 +1,24 @@
 #!/usr/bin/env bash
-# Memory watchdog for prom: our benchmark jobs give way to colleagues' work.
+# Memory watchdog: our benchmark jobs give way to colleagues' work on a shared machine.
 # Every 30 s it reads the machine's available memory (MemAvailable in /proc/meminfo).
 #   available < STOP_ONE_GB  -> stop OUR container using the most memory (frees the most, fastest);
 #                               re-checks after 60 s and stops the next one if still low
 #   available < STOP_ALL_GB  -> stop ALL our containers at once
-# "Our" containers = those pinned to our four slots (CPUs 0-15, 16-31, 40-55, 64-79). Colleagues' jobs
-# (e.g. Parabricks) are not pinned, so they are never touched.
+# "Our" containers = those pinned to one of our slots (config/machine.env SLOTS). Colleagues' jobs are not
+# pinned to exactly those CPU sets, so they are never touched.
 # Every action is written to runs/watchdog.log. A stopped run is logged as failed by its own run script
 # and has to be restarted by hand later.
 #
-#   tmux new -d -s watchdog "bash /data/rkalendar/benchmark2/scripts/00_memory_watchdog.sh"
+#   tmux new -d -s watchdog "bash $PWD/tools/memory_watchdog.sh"     (from the repository folder)
 #   tail runs/watchdog.log            # what it has done
 #   tmux kill-session -t watchdog     # turn it off
 
+REPO=$(cd "$(dirname "$0")/.." && pwd)
+source "${MACHINE_ENV:-$REPO/config/machine.env}"
 STOP_ONE_GB=${STOP_ONE_GB:-80}
 STOP_ALL_GB=${STOP_ALL_GB:-40}
-LOG=/data/rkalendar/benchmark2/runs/watchdog.log
-OUR_SLOTS="0-15 16-31 40-55 64-79"
+LOG=$BASE/runs/watchdog.log
+OUR_SLOTS=$(for s in $SLOTS; do v=${s#*=}; printf '%s ' "${v%%:*}"; done)
 
 log() { echo "$(date '+%F %T')  $*" | tee -a "$LOG"; }
 avail_gb() { awk '/^MemAvailable:/{printf "%d", $2/1048576}' /proc/meminfo; }

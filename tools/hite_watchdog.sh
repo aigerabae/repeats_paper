@@ -10,14 +10,14 @@
 # Every hang is written to runs/hite/<genome>/watchdog.log with the time of the last file write
 # (= when the hang began), for the paper's accounting of lost time.
 #
-# Usage (in its own tmux session):
+# Start HiTE first (scripts/11_te_hite.sh <genome>), then the watchdog, each in its own tmux session:
 #   tmux new -s hite_wd
-#   bash scripts/hite_watchdog.sh chm13 genomes/chm13/chm13v2.0.fa
+#   bash tools/hite_watchdog.sh <genome>
 #   Ctrl-b d
 set -uo pipefail
-GENOME=${1:?genome name}
-FASTA_REL=${2:?fasta path relative to BASE}
-BASE=/data/rkalendar/benchmark2
+REPO=$(cd "$(dirname "$0")/.." && pwd)
+source "${MACHINE_ENV:-$REPO/config/machine.env}"
+GENOME=${1:?genome name (row of config/genomes.tsv)}
 OUT=$BASE/runs/hite/$GENOME
 TMPD=$BASE/tmp/hite_$GENOME
 WLOG=$OUT/watchdog.log
@@ -33,7 +33,7 @@ low=0; pending=0; attempt=0
 hangs=$(grep -c "HANG #" "$WLOG" 2>/dev/null); hangs=${hangs:-0}   # continue numbering across watchdog restarts
 say() { echo "$(date -Iseconds) $*" | tee -a "$WLOG"; }
 cid() { docker ps --format '{{.ID}} {{.Image}}' | awk '$2 ~ /kanghu\/hite/ {print $1; exit}'; }
-script_running() { pgrep -f "11_te_hite.sh $GENOME " >/dev/null; }
+script_running() { pgrep -f "11_te_hite.sh $GENOME( |\$)" >/dev/null; }
 newest_age_min() {
   local t; t=$(find "$OUT/out" "$TMPD" -type f -printf '%T@\n' 2>/dev/null | sort -n | tail -1)
   [ -z "$t" ] && { echo 0; return; }
@@ -42,7 +42,7 @@ newest_age_min() {
 launch() {
   attempt=$((attempt+1))
   tmux new -d -s "hite_r${hangs}_${attempt}" \
-    "cd $BASE; RESUME=1 bash scripts/11_te_hite.sh $GENOME $FASTA_REL; exec bash"
+    "cd $REPO; RESUME=1 SLOT=${HITE_SLOT:-} bash scripts/11_te_hite.sh $GENOME; exec bash"
   say "launched resume (hang #$hangs, attempt $attempt) in tmux session hite_r${hangs}_${attempt}"
 }
 

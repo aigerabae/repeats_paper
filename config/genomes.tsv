@@ -1,0 +1,18 @@
+# One row per genome. Columns (tab-separated):
+#   name          short name used on the command line and in folder names (runs/<tool>/<name>/)
+#   fasta         FASTA relative to BASE; uppercase, one record per chromosome; must have a .fai next to it
+#   chroms_dir    folder with one FASTA per record (made by tools/prepare_genome.sh); used by RepeatMasker,
+#                 mreps, TRASH
+#   rm_species    RepeatMasker -species for the Dfam reference run (a taxon name Dfam knows; quote-free)
+#   edta_species  EDTA --species: others | Rice | Maize
+#   hite_plant    HiTE --plant: 1 for plants, 0 otherwise
+#   tir_species   TIR-Learner -s: others | rice | maize
+#   notes
+# Species settings are the ONLY per-genome tool settings; everything else is the same for every genome.
+# For a new genome, add a row and record the source and checks in docs/genomes/<name>.md.
+name	fasta	chroms_dir	rm_species	edta_species	hite_plant	tir_species	notes
+test	genomes/test/test.fa	genomes/test_chroms	human	others	0	others	setup check: first ~2 Mb of CHM13 chr21 (">t21") + ">known" (107 bp, planted (AC)15 and (GGGTTT)8)
+chr21	genomes/chm13_chroms/chr21.fa	genomes/chr21_chroms	human	others	0	others	validation run for TE tools (real TEs, 45 Mb); not a benchmark result
+chm13	genomes/chm13/chm13v2.0.fa	genomes/chm13_chroms	human	others	0	others	T2T-CHM13 v2.0; docs/genomes/chm13.md
+# Example plant row (TO CONFIRM before use: accession, Dfam partition containing the taxon, species names):
+# arabidopsis	genomes/arabidopsis/arabidopsis.fa	genomes/arabidopsis_chroms	arabidopsis	others	1	others	docs/genomes/arabidopsis.md

@@ -2,12 +2,12 @@
 """
 Sanity check of TE annotations on CHM13 chr21: HiTE (chr21 validation run) next to the RepeatMasker runs
 we already have, all compared with the T2T truth annotation (Hoyt et al. RepeatMasker 2022Apr14).
-Counts base pairs; no external packages.  Run from /data/rkalendar/benchmark2:
-    python3 scripts/compare_chr21_te.py
+Counts base pairs; no external packages. CHM13 only. Run:
+    BASE=/path/to/benchmark python3 tools/compare_chr21_te.py
 """
 import glob, os, re
 
-BASE = "/data/rkalendar/benchmark2"
+BASE = os.environ.get("BASE", "/data/rkalendar/benchmark2")   # CHM13-specific sanity check (chr21); set BASE for another machine
 CHR = "chr21"
 TE = ("LINE", "SINE", "LTR", "DNA", "RC", "Retroposon")
 CLASSES = TE + ("Satellite", "Simple_repeat", "Low_complexity", "Unknown")
