@@ -15,3 +15,5 @@ bin/
 *.gff3
 *.paf
 __pycache__/
+config/machine.env
+results/**/*.bed

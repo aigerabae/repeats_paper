@@ -10,12 +10,12 @@ Reconstructs satellite repeat units (including higher-order repeats) de novo fro
 | Item | Value |
 |---|---|
 | SRF | GitHub `lh3/srf`, commit `e54ca8c8eccf6b1f19428b0f862f2c90575290a0` (SRF has no release tags or version flag) |
-| Image | `srf:e54ca8c`, built locally from `scripts/docker/srf/Dockerfile`; image ID `fe033467a70b` |
+| Image | `srf:e54ca8c`, built locally from `docker/srf/Dockerfile` (commit now pinned as the default build argument); image ID on prom `sha256:fe033467a70b…` (built 2026-11-30 09:27 UTC) |
 | Base image | `mambaorg/micromamba:1.5.10` (digest `sha256:e3797091302382ea841498bc93a7b0a50f7c1448333d5e946d2d1608d0c5f43d`) |
 | KMC | 3.2.4 (2024-02-09), bioconda |
 | minimap2 | 2.31-r1302, bioconda |
 | k8 | 1.2-r137 (runs `srfutils.js`), bioconda |
-| Run script | `scripts/10_satellite_srf_trash.sh` (slot C, followed by TRASH) |
+| Run script | `scripts/10_satellite_srf.sh <genome>` (on CHM13: `10_satellite_srf_trash.sh`, slot C, followed by TRASH) |
 
 No bioconda or biocontainers image exists for SRF, so we built one: SRF compiled from GitHub at a pinned commit (recorded in `/opt/srf/COMMIT` inside the image), plus the three tools its documented workflow needs.
 
@@ -26,7 +26,7 @@ No bioconda or biocontainers image exists for SRF, so we built one: SRF compiled
 
 ## Run
 
-Allocation: slot C, CPUs 0–15 (NUMA node 0), 56 GB memory, no swap, 16 threads (KMC and minimap2). Timing measured inside the container (`time.log`), covering the whole workflow.
+Allocation: the standard slot (slot C on prom: CPUs 0–15, NUMA node 0), 56 GB memory, no swap, 16 threads (KMC and minimap2). Timing measured inside the container (`time.log`), covering the whole workflow.
 
 Workflow for assemblies, as in SRF's README:
 ```bash
@@ -72,7 +72,7 @@ BED columns (from the test output): chromosome, start, end, unit name, divergenc
 | Date | Genome | Result | Wall time | Peak memory | Notes |
 |---|---|---|---|---|---|
 | 2026-11-30 14:30 | test | OK, exit 0 | < 1 min | | 2 units, 379 regions; validation only (`run_log_test.csv`) |
-| 2026-11-30 14:30 | CHM13 | running | | | expected ~1–2 h |
+| 2026-11-30 | CHM13 | **OK**, exit 0 | **41 min 49 s** | **11.7 GB** | 40,742 satellite regions in `chm13.srf-aln.bed` |
 
 ## Notes
 
