@@ -1,0 +1,17 @@
+runs/
+tmp/
+genomes/
+dfam/
+scoring/
+bin/
+*.fa
+*.fa.gz
+*.fna.gz
+*.fai
+*.h5
+*.h5.gz
+*.bed
+*.gff
+*.gff3
+*.paf
+__pycache__/
