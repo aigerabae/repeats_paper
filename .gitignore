@@ -1,9 +1,9 @@
-runs/
-tmp/
-genomes/
-dfam/
-scoring/
-bin/
+/runs/
+/tmp/
+/genomes/
+/dfam/
+/scoring/
+/bin/
 *.fa
 *.fa.gz
 *.fna.gz
