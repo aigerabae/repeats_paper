@@ -85,6 +85,7 @@ def p_gff(fp):
         if l.startswith("#") or not l.strip(): continue
         c = l.rstrip("\n").split("\t")
         if len(c) < 5 or not c[3].isdigit() or not c[4].isdigit(): continue
+        if c[2] == "region": continue   # whole-sequence header feature (MISA writes one per sequence), not a repeat
         st = c[6] if len(c) > 6 and c[6] in "+-" else "."
         yield c[0], int(c[3]) - 1, int(c[4]), c[2], st
 
