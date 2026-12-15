@@ -50,7 +50,7 @@ gcol() {   # gcol <genome> <column name>
     END {exit !f}' "$GENOMES_TSV"
 }
 
-load_genome() {   # load_genome <name>: sets GENOME FASTA_REL FASTA (inside container) CHROMS_REL NSEQ RUNLOG + species settings
+load_genome() {   # load_genome <name>: sets GENOME FASTA_REL FASTA (inside container) CHROMS_REL NSEQ RUNLOG + species settings (incl. RM_DFAM)
   GENOME=${1:?genome name: a row of config/genomes.tsv}
   gcol "$GENOME" fasta >/dev/null || die "Genome '$GENOME' is not in $GENOMES_TSV"
   FASTA_REL=$(gcol "$GENOME" fasta)
@@ -59,6 +59,7 @@ load_genome() {   # load_genome <name>: sets GENOME FASTA_REL FASTA (inside cont
   EDTA_SPECIES=$(gcol "$GENOME" edta_species)
   HITE_PLANT=$(gcol "$GENOME" hite_plant)
   TIR_SPECIES=$(gcol "$GENOME" tir_species)
+  RM_DFAM=$(gcol "$GENOME" rm_dfam) || RM_DFAM=curated   # curated | folder (relative to BASE) with uncurated partitions
   FASTA=/data/$FASTA_REL
   FASTA_BASE=$(basename "$FASTA_REL")
   [ -f "$BASE/$FASTA_REL" ]     || die "No FASTA at $BASE/$FASTA_REL (prepare it with tools/prepare_genome.sh)"

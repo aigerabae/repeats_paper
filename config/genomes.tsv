@@ -7,12 +7,14 @@
 #   edta_species  EDTA --species: others | Rice | Maize
 #   hite_plant    HiTE --plant: 1 for plants, 0 otherwise
 #   tir_species   TIR-Learner -s: others | rice | maize
+#   rm_dfam       Dfam for RepeatMasker + Dfam (script 03): curated (DFAM_DIR, curated families only) or a folder
+#                 relative to BASE holding a FamDB with uncurated partitions, run with -uncurated
 #   notes
 # Species settings are the ONLY per-genome tool settings; everything else is the same for every genome.
 # For a new genome, add a row and record the source and checks in docs/genomes/<name>.md.
-name	fasta	chroms_dir	rm_species	edta_species	hite_plant	tir_species	notes
-test	genomes/test/test.fa	genomes/test_chroms	human	others	0	others	setup check: first ~2 Mb of CHM13 chr21 (">t21") + ">known" (107 bp, planted (AC)15 and (GGGTTT)8)
-chr21	genomes/chm13_chroms/chr21.fa	genomes/chr21_chroms	human	others	0	others	validation run for TE tools (real TEs, 45 Mb); not a benchmark result
-chm13	genomes/chm13/chm13v2.0.fa	genomes/chm13_chroms	human	others	0	others	T2T-CHM13 v2.0; docs/genomes/chm13.md
-# Example plant row (TO CONFIRM before use: accession, Dfam partition containing the taxon, species names):
-# arabidopsis	genomes/arabidopsis/arabidopsis.fa	genomes/arabidopsis_chroms	arabidopsis	others	1	others	docs/genomes/arabidopsis.md
+name	fasta	chroms_dir	rm_species	edta_species	hite_plant	tir_species	rm_dfam	notes
+test	genomes/test/test.fa	genomes/test_chroms	human	others	0	others	curated	setup check: first ~2 Mb of CHM13 chr21 (">t21") + ">known" (107 bp, planted (AC)15 and (GGGTTT)8)
+chr21	genomes/chm13_chroms/chr21.fa	genomes/chr21_chroms	human	others	0	others	curated	validation run for TE tools (real TEs, 45 Mb); not a benchmark result
+chm13	genomes/chm13/chm13v2.0.fa	genomes/chm13_chroms	human	others	0	others	curated	T2T-CHM13 v2.0; docs/genomes/chm13.md
+arabidopsis	genomes/arabidopsis/arabidopsis.fa	genomes/arabidopsis_chroms	arabidopsis thaliana	others	1	others	dfam/4.0_brassicaceae	Col-CC GCA_028009825.2, Chr1-Chr5; docs/genomes/arabidopsis.md
+arabidopsis_Chr3	genomes/arabidopsis_Chr3/arabidopsis_Chr3.fa	genomes/arabidopsis_Chr3_chroms	arabidopsis thaliana	others	1	others	dfam/4.0_brassicaceae	validation run for TE tools (Col-CC Chr3, 26 Mb); not a benchmark result

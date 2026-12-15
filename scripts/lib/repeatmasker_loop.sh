@@ -13,7 +13,7 @@ rm_loop() {   # rm_loop <folder> <run-log label> "<library option: -species X | 
     if sequencer_busy; then die "Sequencing run detected; stopping before $C."; fi
     [ "$DRY_RUN" = 1 ] || { rm -rf "${BASE:?}/$top/$C"; mkdir -p "$BASE/$top/$C"; }
     OUT_REL=$top/$C; TOOL_LOG=$BASE/$top/$C/repeatmasker.log; LOG_GENOME="$GENOME:$C"
-    EXTRA_ARGS=(-v "$DFAM_DIR":/opt/RepeatMasker/Libraries/famdb)
+    EXTRA_ARGS=(-v "${RM_FAMDB:-$DFAM_DIR}":/opt/RepeatMasker/Libraries/famdb)
     run_container "$folder" "$label" "$IMG" \
       "RepeatMasker $libopt -engine rmblast -pa 4 -xsmall -gff -dir /data/$top/$C /data/$CHROMS_REL/$C.fa"
     if [ "$DRY_RUN" != 1 ]; then
