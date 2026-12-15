@@ -1,0 +1,29 @@
+tool	status	time_sum	peak_GB	runlog	image	scoring_files	missing	note
+repeatmasker_dfam	not run							reference (truth built with RM+Dfam)
+repeatmodeler2	not run							library; scored via repeatmasker_rmod2lib
+repeatmasker_rmod2lib	not run							
+edta	not run							did not complete (AnnoSINE)
+earlgrey	not run							identical copy in mergedRepeats/looseMerge: score once
+hite	not run							full-length only: out/HiTE.full_length.gff
+ltr_finder	not run							
+ltr_retriever	not run							intact LTR-RTs; time.log includes its LTRharvest step
+tir_learner	not run							primary; _filter.gff3 as sensitivity check
+helitronscanner	not run							coordinates in FASTA headers, both strands
+heliano	not run							not run yet
+trf	COMPLETE	0h25m	4.9	1 / 0h25m / 0	digest	runs/trf/arabidopsis/arabidopsis.trf.ngs		
+mreps	COMPLETE	0h00m	0.4	1 / 0h00m / 0	digest	runs/mreps/arabidopsis/Chr1.mreps;runs/mreps/arabidopsis/Chr2.mreps;runs/mreps/arabidopsis/Chr3.mreps;runs/mreps/arabidopsis/Chr4.mreps;runs/mreps/arabidopsis/Chr5.mreps		
+ultra	COMPLETE	0h04m	13.3	1 / 0h04m / 0	digest	runs/ultra/arabidopsis/arabidopsis.ultra.bed		
+misa	COMPLETE	0h01m	0.2	1 / 0h01m / 0	digest	runs/misa/arabidopsis/Chr1.gff;runs/misa/arabidopsis/Chr2.gff;runs/misa/arabidopsis/Chr3.gff;runs/misa/arabidopsis/Chr4.gff;runs/misa/arabidopsis/Chr5.gff		
+trash	not run							whole-genome run: SUPERSEDED by trash_perchrom (lost workers)
+trash_perchrom	COMPLETE	1h44m	0.9	1 / 1h44m / 0	digest	runs/trash_perchrom/arabidopsis/out/all.repeats.from.Chr1.fa.csv;runs/trash_perchrom/arabidopsis/out/all.repeats.from.Chr2.fa.csv;runs/trash_perchrom/arabidopsis/out/all.repeats.from.Chr3.fa.csv;runs/trash_perchrom/arabidopsis/out/all.repeats.from.Chr4.fa.csv;runs/trash_perchrom/arabidopsis/out/all.repeats.from.Chr5.fa.csv		
+srf	COMPLETE	0h00m	5.1	1 / 0h00m / 0	digest	runs/srf/arabidopsis/arabidopsis.srf-aln.bed		SRF units aligned back to the genome
+dustmasker	COMPLETE	0h00m	0.1	1 / 0h00m / 0	digest	runs/dustmasker/arabidopsis/arabidopsis.dust.intervals		
+tantan	COMPLETE	0h00m	0.2	1 / 0h00m / 0	digest	runs/tantan/arabidopsis/arabidopsis.tantan.bed		
+longdust	COMPLETE	0h01m	0.1	1 / 0h01m / 0	digest	runs/longdust/arabidopsis/arabidopsis.longdust.bed		
+windowmasker	COMPLETE	0h00m	0.4	1 / 0h00m / 0	digest	runs/windowmasker/arabidopsis/arabidopsis.wm.intervals		
+red	COMPLETE	0h01m	1.4	1 / 0h01m / 0	digest	runs/red/arabidopsis/rpt/arabidopsis.bed		
+totalrepeats	COMPLETE	0h04m	10.0	1 / 0h04m / 0	digest	runs/totalrepeats/arabidopsis/out/arabidopsis.fa_1.gff;runs/totalrepeats/arabidopsis/out/arabidopsis.fa_2.gff;runs/totalrepeats/arabidopsis/out/arabidopsis.fa_3.gff;runs/totalrepeats/arabidopsis/out/arabidopsis.fa_4.gff;runs/totalrepeats/arabidopsis/out/arabidopsis.fa_5.gff		per chromosome; .msk = soft-masked FASTA
+repet	not run							conditional
+inpactor2	not run							optional (plants)
+censor	not run							optional
+repeatexplorer2	not run							pending (needs reads)

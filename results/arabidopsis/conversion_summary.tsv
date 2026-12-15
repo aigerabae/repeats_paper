@@ -1,0 +1,24 @@
+tool	format	files	features	kept	unknown_chrom	bad_range	chroms	merged_Mb	flags
+repeatmasker_dfam	rmout	0	0	0	0	0	0		NO INPUT FILES
+repeatmasker_rmod2lib	rmout	0	0	0	0	0	0		NO INPUT FILES
+earlgrey	bed	0	0	0	0	0	0		NO INPUT FILES
+hite	gff	0	0	0	0	0	0		NO INPUT FILES
+hite_fulllength	gff	0	0	0	0	0	0		NO INPUT FILES
+ltr_finder	gff	0	0	0	0	0	0		NO INPUT FILES
+ltr_retriever	gff	0	0	0	0	0	0		NO INPUT FILES
+tir_learner	gff	0	0	0	0	0	0		NO INPUT FILES
+tir_learner_filter	gff	0	0	0	0	0	0		NO INPUT FILES
+helitronscanner	helhdr	0	0	0	0	0	0		NO INPUT FILES
+heliano	bed	0	0	0	0	0	0		NO INPUT FILES
+trf	trfngs	1	50279	50279	0	0	5	19.7	ok
+mreps	mreps	5	116977	116977	0	0	5	4.5	ok
+ultra	bed	1	162630	162630	0	0	5	9.0	ok
+misa	gff	5	54702	54702	0	0	5	0.8	ok
+trash	trash	5	92137	92137	0	0	5	15.5	ok
+srf	bed	1	24194	24194	0	0	5	9.8	ok
+dustmasker	interval	1	227267	227267	0	0	5	6.2	ok
+windowmasker	interval	1	712489	712489	0	0	5	47.7	ok
+tantan	bed	1	491677	491677	0	0	5	10.7	ok
+longdust	bed	1	47951	47951	0	0	5	17.5	ok
+red	bed	1	105455	105455	0	0	5	44.6	ok
+totalrepeats	gff	5	85342	85342	0	0	5	39.8	ok
