@@ -9,7 +9,7 @@
 | Item | Value |
 |---|---|
 | Version | 1.3.1 (GitHub release 2025-06-10; confirmed latest 2026-12-04) |
-| Image | `IMG_HELIANO` = `heliano-gnu:1.3.1`, built from `docker/heliano` (Bioconda heliano=1.3.1=hdfd78af_1 on Debian) |
+| Image | `IMG_HELIANO` = `heliano-gnu:1.3.1`, built from `docker/heliano` (Bioconda heliano=1.3.1=hdfd78af_1 on Debian); prom ID `sha256:072fa07abdb6981852b97e59a329ea5cf2694c5f44f4d4cc08d0c2e1ee0a98cd` (built 2026-12-15; GNU sort 9.12) |
 
 ## Command
 

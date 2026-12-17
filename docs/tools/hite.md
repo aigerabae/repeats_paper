@@ -36,6 +36,7 @@ Allocation: the standard slot (16 physical cores on one NUMA node, 56 GB, no swa
 
 | Machine | Genome | Result | Wall time, peak memory |
 |---|---|---|---|
+| prom | arabidopsis_Chr3 (validation) | OK, but LTR module empty (see Notes) | 19 min, 3.5 GB |
 | prom | CHM13 | OK | 233.6 h wall time in 7 segments (~96 h hung, ~138 h computing), 45.1 GB peak (final segment) |
 | | | | |
 
@@ -43,3 +44,11 @@ Allocation: the standard slot (16 physical cores on one NUMA node, 56 GB, no swa
 
 - Hangs at step 3.1 (`docs/lessons.md`): always start `tools/hite_watchdog.sh <genome>` next to it.
 - Class labels need checking: on chr21, HiTE's "DNA" calls had 0% overlap with truth DNA transposons.
+- **The LTR module finds nothing in this image (found 2026-12-17).** Step 4 runs FiLTR, which calls `LtrDetector`
+  from `/HiTE/bin/FiLTR-main/bin/LtrDetector/bin`. In `kanghu/hite@sha256:902c3d46…` that folder holds only the
+  source (`src/`, `HowToCompile.txt`); the binary was never compiled. `os.system` ignores the failure and the log
+  shows `Total LTR num: 0` on every genome: CHM13, chr21 and Arabidopsis Chr3 (`confident_ltr_cut.fa` is empty in all
+  three). The run still exits 0. LTR copies in `HiTE.gff` come only from the other modules' library (CHM13: 1.22% LTR;
+  Arabidopsis Chr3: 0, against 1,867 LTR hits from RepeatMasker + Dfam and 204 intact LTR-RTs from LTR_retriever).
+  Not fixed: the colleagues have to decide whether to rebuild the image with LtrDetector compiled (a local image,
+  logged by ID) and rerun, or to report HiTE as run with this limitation.
