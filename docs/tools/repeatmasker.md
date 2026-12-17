@@ -39,6 +39,7 @@ Allocation: the standard slot (16 physical cores on one NUMA node, 56 GB, no swa
 
 | Machine | Genome | Result | Wall time, peak memory |
 |---|---|---|---|
+| prom | arabidopsis_Chr3 (validation) | OK | Dfam uncurated: 2 min 13 s, 503/503 Arabidopsis families. RM2 library: 1 min 55 s |
 | prom | CHM13 | OK | Dfam: 12 h 20 min (sum of 24 chromosomes), 9.3 GB. RM2 library: 12 h 26 min, 3.9 GB |
 | | | | |
 
@@ -47,3 +48,12 @@ Allocation: the standard slot (16 physical cores on one NUMA node, 56 GB, no swa
 - On CHM13 the Dfam run is a **reference outside the ranking**: the TE truth set was made with RepeatMasker.
 - Dfam partitions: `docs/genomes/chm13.md` §3. For another taxon add the partition that holds it.
 - The Dfam image used to be pulled as `dfam/tetools:latest`; it is now pinned by digest.
+- **Mount path (fixed 2026-12-17).** This image reads FamDB from `/opt/FamDB-Dfam-4.0/Libraries/famdb`
+  (`Data Dir` at the top of `repeatmasker.log`). Until 2026-12-17 the scripts mounted `dfam/` on
+  `/opt/RepeatMasker/Libraries/famdb`, which RepeatMasker ignores. Curated runs (CHM13, chr21) were not affected:
+  the image's own folder holds the same Dfam 4.0 root and curated consensus files (identical sizes), and the CHM13
+  logs show 1387/1387 + 52/52 human families. The first Arabidopsis Chr3 run was affected: `0/503 lineage-specific
+  families`, only simple repeats found. It was moved to `runs_superseded/` and its run-log row relabelled
+  `…-SUPERSEDED-famdb-not-mounted`. `rm_loop` now stops if the log says FamDB partitions are missing.
+- Uncurated Dfam for genomes with no curated families (`rm_dfam` column in `config/genomes.tsv`; Arabidopsis:
+  `docs/genomes/arabidopsis.md`). The run-log label is then `RepeatMasker-Dfam4.0-uncurated`.
