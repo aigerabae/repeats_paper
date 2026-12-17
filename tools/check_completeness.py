@@ -65,7 +65,8 @@ SCORE = {
     "repeatexplorer2":       ("*", 1, "pending (needs reads)"),
 }
 # tools logged per chromosome in the run log (genome field "CHM13:chrN")
-RUNLOG_NAME = {"repeatmasker_dfam": "RepeatMasker-Dfam4.0", "repeatmasker_rmod2lib": "RepeatMasker-RM2lib"}
+RUNLOG_NAME = {"repeatmasker_dfam": ("RepeatMasker-Dfam4.0", "RepeatMasker-Dfam4.0-uncurated"),
+               "repeatmasker_rmod2lib": ("RepeatMasker-RM2lib",)}
 
 def norm(s): return re.sub(r"[^a-z0-9]", "", s.lower().replace("-resumed", ""))
 def hms(s): s = int(s); return f"{s//3600}h{(s%3600)//60:02d}m"
@@ -77,11 +78,11 @@ _rl = f"{BASE}/runs/run_log_{MACHINE}.csv" if G != "test" else f"{BASE}/runs/run
 rows = list(csv.DictReader(open(_rl))) if os.path.exists(_rl) else []
 def runlog(tool):
     if tool in RUNLOG_NAME:
-        return [r for r in rows if r["tool"] == RUNLOG_NAME[tool] and r["genome"].lower().startswith(G.lower() + ":")]
+        return [r for r in rows if r["tool"] in RUNLOG_NAME[tool] and r["genome"].lower().startswith(G.lower() + ":")]
     k = norm(tool)
-    m = [r for r in rows if r["genome"].lower() == G and norm(r["tool"]) == k]
+    m = [r for r in rows if r["genome"].lower() == G.lower() and norm(r["tool"]) == k]
     if not m:   # loose fallback, never onto the RepeatMasker rows
-        m = [r for r in rows if r["genome"].lower() == G and not r["tool"].startswith("RepeatMasker")
+        m = [r for r in rows if r["genome"].lower() == G.lower() and not r["tool"].startswith("RepeatMasker")
              and (k in norm(r["tool"]) or norm(r["tool"]) in k)]
     return m
 

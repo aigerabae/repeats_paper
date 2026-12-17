@@ -37,6 +37,7 @@ R = f"{BASE}/runs"
 TOOLS = {
     "repeatmasker_dfam":     ("rmout",   "*/*.fa.out", None),
     "repeatmasker_rmod2lib": ("rmout",   "*/*.fa.out", None),
+    "edta":                  ("gff",     "{g}.fa.mod.EDTA.TEanno.gff3", None),
     "earlgrey":              ("bed",     "{g}_EarlGrey/{g}_summaryFiles/{g}.filteredRepeats.bed", None),
     "hite":                  ("gff",     "out/HiTE.gff", None),
     "hite_fulllength":       ("gff",     "out/HiTE.full_length.gff", "hite"),
